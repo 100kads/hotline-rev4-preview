@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-ai="prelaunch">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | 100k Hotline</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B0B0D">
+<link rel="icon" href="img/logo-100k.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="topbar">Secure checkout &bull; First month A$100 (A$3.33/day), then A$400/mo &bull; Cancel anytime</div>
+<main class="funnel"><div class="wrap">
+<div class="fhead"><a class="brand" href="index.html" aria-label="100k Hotline"><img src="img/logo-100k.svg" alt="100K" width="40" height="40"><span class="wm">HOTLINE<span>Lines are open</span></span></a></div>
+<div class="steps"><span class="on">1. CHECKOUT</span><i>&rsaquo;</i><span>2. SLACK INVITE</span><i>&rsaquo;</i><span>3. FIRST REVIEW</span></div>
+<div class="checkout">
+  <form class="fcard" id="checkoutForm" action="/api/checkout" method="post" data-dev="DEV: replace this preview form with the Stripe Checkout embed or redirect. The bump checkbox value is add_teardown=1.">
+    <div class="k">Your details</div>
+    <h2 style="font-size:30px">Join the Founding 25</h2>
+    <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@yourstore.com" required></div>
+    <div class="field"><label for="store">Store URL</label><input id="store" name="store" type="url" autocomplete="url" placeholder="yourstore.com"></div>
+    <div class="row2">
+      <div class="field"><label for="first">First name</label><input id="first" name="first_name" autocomplete="given-name"></div>
+      <div class="field"><label for="last">Last name</label><input id="last" name="last_name" autocomplete="family-name"></div>
+    </div>
+
+    <label class="bump" for="bump">
+      <input type="checkbox" id="bump" name="add_teardown" value="1" data-bump-price="97" data-bump-sku="priority-48h-teardown">
+      <span>
+        <span class="bt">&#10022; ONE-TIME ADD-ON &middot; TICK THIS BOX</span>
+        <h3>Yes, add the Priority 48-Hour Account Teardown</h3>
+        <p>Noah's team goes deep on your whole ad account within 48 hours of joining: campaign structure, budgets, what's wasting money and what to scale. You get a written plan plus a Loom walkthrough, so you start your first week already knowing what to fix.</p>
+        <div class="bp">Add for A$97 (GST included), one-time</div>
+      </span>
+    </label>
+
+    <button class="btn lg block" type="submit" style="margin-top:22px" id="payBtn">Start for A$3.33 a day &rarr;</button>
+    <p class="fine" style="margin-top:12px;text-align:center">First month A$100 (A$3.33/day), then A$400/mo. Cancel anytime. Prices in AUD. GST included. Founding 25 cap.</p>
+  </form>
+
+  <aside class="fcard sum">
+    <div class="tv" style="padding:10px;border-radius:24px;margin-bottom:22px">
+      <div class="scr" style="aspect-ratio:16/11;border-radius:16px">
+        <img src="img/noah-front-porsche.webp" alt="Noah standing beside his silver Porsche, real photo graded in an 80s Miami Vice film look" width="768" height="1365" style="object-position:50% 8%">
+        <div class="osd"><span class="rec">&#9679; REC</span><span>LIVE</span></div>
+      </div>
+    </div>
+    <div class="k">Order summary</div>
+    <div class="li"><span><b>100k Hotline</b><br><span class="fine">Founding 25 membership, first month (A$3.33/day), then A$400/mo</span></span><b>A$100</b></div>
+    <div class="li" id="bumpLine" hidden><span><b>Priority 48-Hour Account Teardown</b><br><span class="fine">One-time add-on</span></span><b>A$97</b></div>
+    <div class="tot"><span>Due today (GST included)</span><b id="total">A$100</b></div>
+    <ul style="list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:8px" class="fine">
+      <li>&#10003; 2 ads reviewed every week by Noah's team</li>
+      <li>&#10003; Noah AI 24/7, training library and Monday trend drops</li>
+      <li>&#10003; Cancel anytime</li>
+    </ul>
+  </aside>
+</div>
+</div></main>
+<script>
+(function(){var b=document.getElementById('bump'),l=document.getElementById('bumpLine'),t=document.getElementById('total');
+b.addEventListener('change',function(){l.hidden=!b.checked;t.textContent=b.checked?'A$197':'A$100';});})();
+</script>
+<footer style="padding-bottom:44px"><div class="wrap"><div>&copy; 2026 100K Ad Challenge. Secure checkout powered by Stripe.</div><div class="fl"><a href="terms.html">Terms</a><a href="refund.html">Refunds</a><a href="https://www.100kadchallenge.com/privacy">Privacy</a></div></div></footer>
+</body>
+</html>
