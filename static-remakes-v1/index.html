@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>100k Hotline — 48 Static Ad Remakes (YES / NO Review)</title>
+<style>
+  :root {
+    --bg: #0b0c10;
+    --card: #13151c;
+    --border: #252936;
+    --text: #f3f4f6;
+    --muted: #9ca3af;
+    --gold: #f5c542;
+    --green: #22c55e;
+    --red: #ef4444;
+    --cyan: #38bdf8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.45;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(11, 12, 16, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+  }
+  .hdr-inner {
+    max-width: 1480px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .title-wrap h1 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .title-wrap h1 span { color: var(--gold); }
+  .title-wrap p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .counts {
+    font-size: 13px;
+    background: #171a24;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 12px;
+    color: var(--muted);
+  }
+  .counts b.y { color: var(--green); }
+  .counts b.n { color: var(--red); }
+  .counts b.l { color: var(--gold); }
+  .filter-btn, .copy-btn {
+    border: 1px solid var(--border);
+    background: #171a24;
+    color: var(--text);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .filter-btn.active {
+    background: #242938;
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .copy-btn {
+    background: var(--gold);
+    color: #0b0c10;
+    border-color: var(--gold);
+    font-weight: 800;
+    padding: 8px 16px;
+  }
+  .copy-btn:hover { filter: brightness(1.06); }
+  main {
+    max-width: 1480px;
+    margin: 20px auto 80px;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .row-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    transition: border-color 0.15s;
+  }
+  .row-card.pick-yes { border-color: rgba(34, 197, 94, 0.7); box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.25); }
+  .row-card.pick-no { border-color: rgba(239, 68, 68, 0.55); opacity: 0.72; }
+  .row-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .row-meta h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+  }
+  .row-meta h2 .num {
+    display: inline-block;
+    background: var(--gold);
+    color: #0b0c10;
+    border-radius: 6px;
+    padding: 1px 8px;
+    font-size: 13px;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  .note-pill {
+    display: inline-block;
+    margin-top: 6px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .changed-txt {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .row-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .vote-btn {
+    border: 1px solid var(--border);
+    background: #1a1e2a;
+    color: var(--text);
+    padding: 8px 18px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .vote-btn.yes.active { background: var(--green); color: #052e16; border-color: var(--green); }
+  .vote-btn.no.active { background: var(--red); color: #fff; border-color: var(--red); }
+  .trio {
+    display: grid;
+    grid-template-columns: 0.85fr 1fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .trio { grid-template-columns: 1fr; }
+  }
+  .panel {
+    background: #0d0f15;
+    border: 1px solid #202432;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .panel-hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: #151824;
+    border-bottom: 1px solid #202432;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .panel-hdr .badge-new { color: var(--gold); }
+  .panel-img-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    cursor: zoom-in;
+    background: #090a0e;
+  }
+  .panel-img-wrap img {
+    width: 100%;
+    height: auto;
+    max-height: 560px;
+    object-fit: contain;
+    border-radius: 8px;
+    display: block;
+  }
+  .fb-row {
+    margin-top: 14px;
+    display: flex;
+    gap: 10px;
+  }
+  .fb-input {
+    flex: 1;
+    background: #0d0f15;
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 10px 13px;
+    font-size: 14px;
+    outline: none;
+  }
+  .fb-input:focus { border-color: var(--gold); }
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(5, 6, 10, 0.94);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 94vw;
+    max-height: 84vh;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+  }
+  .lb-cap {
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .lb-close {
+    position: fixed;
+    top: 16px;
+    right: 20px;
+    background: #1f2433;
+    color: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--green);
+    color: #052e16;
+    font-weight: 800;
+    padding: 12px 18px;
+    border-radius: 10px;
+    display: none;
+    z-index: 200;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr-inner">
+    <div class="title-wrap">
+      <h1><span>100K HOTLINE</span> — 48 Static Ad Remakes (24 Concepts &times; 4:5 + 9:16)</h1>
+      <p>Higgsfield GPT Image 2.5 Sunburst &middot; Real newest Porsche &amp; v9 b-roll only (zero AI Noah) &middot; Click any image to zoom</p>
+    </div>
+    <div class="controls">
+      <div id="counts" class="counts"></div>
+      <button class="filter-btn active" data-filter="all">All (24)</button>
+      <button class="filter-btn" data-filter="yes">YES</button>
+      <button class="filter-btn" data-filter="no">NO</button>
+      <button class="filter-btn" data-filter="unreviewed">Left</button>
+      <button id="copyBtn" class="copy-btn">Copy My Picks &amp; Feedback</button>
+    </div>
+  </div>
+</header>
+
+<main id="list"></main>
+
+<div id="lightbox" class="lightbox" onclick="if(event.target===this) closeLB()">
+  <button class="lb-close" onclick="closeLB()">Close (Esc)</button>
+  <img id="lbImg" src="" alt="" />
+  <div id="lbCap" class="lb-cap"></div>
+</div>
+<div id="toast" class="toast">Copied picks &amp; feedback to clipboard!</div>
+
+<script>
+const ROWS = [{"num":1,"slug":"01_IM17","label":"100k standalone: IM17_CB2_IMG","noahNote":"ye bsut change the images and shit","changed":"Replaced old indoor photo and old Shopify card with newest Porsche roof-down driving b-roll + real Ads Manager 7.23 ROAS proof card and 100k Hotline $3.33 a day copy.","origImg":"img/01_IM17_orig.jpg","img45":"img/01_IM17_4x5.jpg","img916":"img/01_IM17_9x16.jpg"},{"num":2,"slug":"02_CB4_ST05","label":"100k standalone: CB4_ST05_TOMORROW_P0742_WED","noahNote":"","changed":"Replaced tarmac photo with newest silver Porsche door-opening beach b-roll and 100k Hotline $3.33 a day offer in matching white pill boxes.","origImg":"img/02_CB4_ST05_orig.jpg","img45":"img/02_CB4_ST05_4x5.jpg","img916":"img/02_CB4_ST05_9x16.jpg"},{"num":3,"slug":"03_IM07_TEXTONLY","label":"100k standalone: IM07_CB1_IMG","noahNote":"yes without the screenehsto jsut text","changed":"Removed all screenshots and product photos per Noah's note; pure text-only native X/Twitter post style 100k Hotline ad.","origImg":"img/03_IM07_TEXTONLY_orig.jpg","img45":"img/03_IM07_TEXTONLY_4x5.jpg","img916":"img/03_IM07_TEXTONLY_9x16.jpg"},{"num":4,"slug":"04_IM31_ANGLE","label":"100k standalone: IM31_CB2_IMG","noahNote":"YES BUT BETTER ANGLE-SPEC IFIC COPY","changed":"Upgraded to sharp angle-specific winner-fatigue + $3.33 a day 8-figure founder review copy with real 7.23 ROAS Ads Manager proof.","origImg":"img/04_IM31_ANGLE_orig.jpg","img45":"img/04_IM31_ANGLE_4x5.jpg","img916":"img/04_IM31_ANGLE_9x16.jpg"},{"num":5,"slug":"05_BOFU_S06","label":"100k standalone: BOFU_S06_WED","noahNote":"","changed":"Swapped to newest silver Porsche beach front b-roll with native centered white Hotline proof & $3.33 a day copy.","origImg":"img/05_BOFU_S06_orig.jpg","img45":"img/05_BOFU_S06_4x5.jpg","img916":"img/05_BOFU_S06_9x16.jpg"},{"num":6,"slug":"06_BOFU_S12","label":"100k standalone: BOFU_S12_THU","noahNote":"","changed":"Swapped to newest silver Porsche beach rear b-roll with punchy minimalist stacked white Hotline copy.","origImg":"img/06_BOFU_S12_orig.jpg","img45":"img/06_BOFU_S12_4x5.jpg","img916":"img/06_BOFU_S12_9x16.jpg"},{"num":7,"slug":"07_1week","label":"100k standalone: 1 week – design","noahNote":"","changed":"Swapped to recent Nov 2026 podcast studio photo of Noah fading into clean black editorial bottom with 100k Hotline Founding 25 offer.","origImg":"img/07_1week_orig.jpg","img45":"img/07_1week_4x5.jpg","img916":"img/07_1week_9x16.jpg"},{"num":8,"slug":"08_IM03","label":"100k standalone: IM03_CB2_IMG","noahNote":"","changed":"Swapped to real Renan $5k->$43k WhatsApp win + real Ads Manager 7.23 ROAS proof strip on clean white Hotline card.","origImg":"img/08_IM03_orig.jpg","img45":"img/08_IM03_4x5.jpg","img916":"img/08_IM03_9x16.jpg"},{"num":9,"slug":"09_native_02","label":"100k standalone: native_02_attention","noahNote":"","changed":"Replaced G-Wagon with newest silver Porsche rear-3/4 red-cabin b-roll, keeping the winning yellow ATTENTION ECOM FOUNDERS native format.","origImg":"img/09_native_02_orig.jpg","img45":"img/09_native_02_4x5.jpg","img916":"img/09_native_02_9x16.jpg"},{"num":10,"slug":"10_show_tell","label":"100k standalone: show tell","noahNote":"","changed":"Replaced car-laptop frame with newest v9 MacBook ad-review desk b-roll and crisp native Hotline caption bar.","origImg":"img/10_show_tell_orig.jpg","img45":"img/10_show_tell_4x5.jpg","img916":"img/10_show_tell_9x16.jpg"},{"num":11,"slug":"11_Cattoni_262d","label":"Alex Cattoni & The Copy Posse — 262 days, 4:5","noahNote":"","changed":"Adapted Cattoni's 262-day editorial serif overlay onto newest Noah driving silver Porsche roof-down b-roll.","origImg":"img/11_Cattoni_262d_orig.jpg","img45":"img/11_Cattoni_262d_4x5.jpg","img916":"img/11_Cattoni_262d_9x16.jpg"},{"num":12,"slug":"12_Cattoni_207d","label":"Alex Cattoni & The Copy Posse — 207 days, 4:5","noahNote":"","changed":"Adapted Cattoni's 207-day close-up + floating phone + yellow pill + bold headline format with real Noah studio photo and real Ads Manager proof.","origImg":"img/12_Cattoni_207d_orig.jpg","img45":"img/12_Cattoni_207d_4x5.jpg","img916":"img/12_Cattoni_207d_9x16.jpg"},{"num":13,"slug":"13_Cattoni_10d","label":"Alex Cattoni & The Copy Posse — 10 days, 9:16","noahNote":"","changed":"Adapted Cattoni's vertical stacked white-card + dark-box + yellow CTA pill format onto newest Noah Porsche beach b-roll.","origImg":"img/13_Cattoni_10d_orig.jpg","img45":"img/13_Cattoni_10d_4x5.jpg","img916":"img/13_Cattoni_10d_9x16.jpg"},{"num":14,"slug":"14_Cattoni_6d","label":"Alex Cattoni & The Copy Posse — 6 days, 9:16","noahNote":"","changed":"Adapted Cattoni's stacked label-bar + gold highlight + white copy box + CTA pill layout onto newest Noah leaning on silver Porsche photo.","origImg":"img/14_Cattoni_6d_orig.jpg","img45":"img/14_Cattoni_6d_4x5.jpg","img916":"img/14_Cattoni_6d_9x16.jpg"},{"num":15,"slug":"15_Hormozi_19d","label":"Alex Hormozi — 19 days, 9:16","noahNote":"","changed":"Adapted Hormozi's bold stacked uppercase title + dark gradient hero layout with real Noah studio photo blended over newest Porsche driving b-roll.","origImg":"img/15_Hormozi_19d_orig.jpg","img45":"img/15_Hormozi_19d_4x5.jpg","img916":"img/15_Hormozi_19d_9x16.jpg"},{"num":16,"slug":"16_Chappell_131d","label":"Chase Chappell — 131 days, 4:5","noahNote":"","changed":"Adapted Chappell's dark high-contrast SaaS metric bar-chart card for 100k Hotline ($5,000/mo agency retainer vs $3.33 a day 100k Hotline).","origImg":"img/16_Chappell_131d_orig.jpg","img45":"img/16_Chappell_131d_4x5.jpg","img916":"img/16_Chappell_131d_9x16.jpg"},{"num":17,"slug":"17_Chappell_76d","label":"Chase Chappell — 76 days, 4:5","noahNote":"","changed":"Adapted Chappell's dark Before vs After split growth curve card for 100k Hotline ($0 to $50k/mo scale curve + $3.33 a day).","origImg":"img/17_Chappell_76d_orig.jpg","img45":"img/17_Chappell_76d_4x5.jpg","img916":"img/17_Chappell_76d_9x16.jpg"},{"num":18,"slug":"18_DailyMentor_A","label":"Daily Mentor — 107 days, 9:16 (A)","noahNote":"","changed":"Adapted Daily Mentor's yellow-pill + white-headline-bars + candid founder speaking shot + bottom white card CTA onto newest v9 Noah stage b-roll.","origImg":"img/18_DailyMentor_A_orig.jpg","img45":"img/18_DailyMentor_A_4x5.jpg","img916":"img/18_DailyMentor_A_9x16.jpg"},{"num":19,"slug":"19_DailyMentor_B","label":"Daily Mentor — 107 days, 9:16 (B)","noahNote":"","changed":"Adapted Daily Mentor's second candid founder layout onto newest Noah TV interview b-roll with direct-question / bottleneck Hotline angle.","origImg":"img/19_DailyMentor_B_orig.jpg","img45":"img/19_DailyMentor_B_4x5.jpg","img916":"img/19_DailyMentor_B_9x16.jpg"},{"num":20,"slug":"20_Foundr_25d","label":"Foundr — 25 days, 1:1","noahNote":"","changed":"Adapted Foundr's iconic repeating-border ticket/pass graphic into a bold 100k Hotline Founding 25 Pass ($3.33 a day).","origImg":"img/20_Foundr_25d_orig.jpg","img45":"img/20_Foundr_25d_4x5.jpg","img916":"img/20_Foundr_25d_9x16.jpg"},{"num":21,"slug":"21_Foundr_23d","label":"Foundr — 23 days, 4:5","noahNote":"","changed":"Adapted Foundr's native iMessage text thread ad into a razor-sharp ecomm founder conversation about dying ROAS and 100k Hotline.","origImg":"img/21_Foundr_23d_orig.jpg","img45":"img/21_Foundr_23d_4x5.jpg","img916":"img/21_Foundr_23d_9x16.jpg"},{"num":22,"slug":"22_Iman_8d","label":"Iman Gadzhi — 8 days, 1:1","noahNote":"","changed":"Adapted Iman's iconic car-door / side-mirror pattern-interrupt red-circle visual using Noah's real red-interior Porsche cabin & mirror b-roll.","origImg":"img/22_Iman_8d_orig.jpg","img45":"img/22_Iman_8d_4x5.jpg","img916":"img/22_Iman_8d_9x16.jpg"},{"num":23,"slug":"23_JordanW_13d","label":"Jordan Welch — 13 days, 1:1","noahNote":"","changed":"Adapted Jordan Welch's dark ecosystem callout-box + laptop offer stack graphic for 100k Hotline ($3.33 a day).","origImg":"img/23_JordanW_13d_orig.jpg","img45":"img/23_JordanW_13d_4x5.jpg","img916":"img/23_JordanW_13d_9x16.jpg"},{"num":24,"slug":"24_JordanW_5d","label":"Jordan Welch — 5 days, 1:1","noahNote":"","changed":"Adapted Jordan Welch's sports-car + huge bold stacked headline + bright CTA bar format using Noah's real photo leaning on his silver Porsche.","origImg":"img/24_JordanW_5d_orig.jpg","img45":"img/24_JordanW_5d_4x5.jpg","img916":"img/24_JordanW_5d_9x16.jpg"}];
+const KEY = "hotline_static_remakes_v1_state";
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch {}
+let activeFilter = "all";
+
+function saveState() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+}
+
+function setVote(slug, vote) {
+  state[slug] = state[slug] || { vote: "", note: "" };
+  state[slug].vote = state[slug].vote === vote ? "" : vote;
+  saveState();
+  render();
+}
+
+function setNote(slug, val) {
+  state[slug] = state[slug] || { vote: "", note: "" };
+  state[slug].note = val;
+  saveState();
+}
+
+function openLB(src, cap) {
+  document.getElementById("lbImg").src = src;
+  document.getElementById("lbCap").textContent = cap;
+  document.getElementById("lightbox").classList.add("open");
+}
+
+function closeLB() {
+  document.getElementById("lightbox").classList.remove("open");
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeLB();
+});
+
+function render() {
+  let y = 0, n = 0;
+  for (const r of ROWS) {
+    const v = state[r.slug]?.vote;
+    if (v === "yes") y++;
+    else if (v === "no") n++;
+  }
+  const left = ROWS.length - y - n;
+  document.getElementById("counts").innerHTML = `<b class="y">${y} YES</b> &middot; <b class="n">${n} NO</b> &middot; <b class="l">${left} left</b> &middot; 48 ads`;
+
+  const container = document.getElementById("list");
+  container.innerHTML = "";
+  for (const r of ROWS) {
+    const st = state[r.slug] || { vote: "", note: "" };
+    if (activeFilter === "yes" && st.vote !== "yes") continue;
+    if (activeFilter === "no" && st.vote !== "no") continue;
+    if (activeFilter === "unreviewed" && st.vote) continue;
+
+    const card = document.createElement("section");
+    card.className = "row-card" + (st.vote === "yes" ? " pick-yes" : st.vote === "no" ? " pick-no" : "");
+    card.innerHTML = `
+      <div class="row-top">
+        <div class="row-meta">
+          <h2><span class="num">#${String(r.num).padStart(2, "0")}</span>${r.label}</h2>
+          ${r.noahNote ? `<div class="note-pill">Noah note: "${r.noahNote}"</div>` : ""}
+          <p class="changed-txt">${r.changed}</p>
+        </div>
+        <div class="row-actions">
+          <button class="vote-btn yes ${st.vote === "yes" ? "active" : ""}" onclick="setVote('${r.slug}','yes')">YES</button>
+          <button class="vote-btn no ${st.vote === "no" ? "active" : ""}" onclick="setVote('${r.slug}','no')">NO</button>
+        </div>
+      </div>
+      <div class="trio">
+        <div class="panel">
+          <div class="panel-hdr"><span>Original Reference</span><span>Ref</span></div>
+          <div class="panel-img-wrap" onclick="openLB('${r.origImg}', '#${String(r.num).padStart(2,"0")} Original — ${r.label.replace(/'/g,"")}')">
+            <img loading="lazy" src="${r.origImg}" alt="Original #${r.num}" />
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-hdr"><span class="badge-new">New 100k Hotline 4:5</span><span>Feed</span></div>
+          <div class="panel-img-wrap" onclick="openLB('${r.img45}', '#${String(r.num).padStart(2,"0")} New 100k Hotline 4:5 — ${r.slug}_4x5.png')">
+            <img loading="lazy" src="${r.img45}" alt="Hotline 4:5 #${r.num}" />
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-hdr"><span class="badge-new">New 100k Hotline 9:16</span><span>Stories / Reels</span></div>
+          <div class="panel-img-wrap" onclick="openLB('${r.img916}', '#${String(r.num).padStart(2,"0")} New 100k Hotline 9:16 — ${r.slug}_9x16.png')">
+            <img loading="lazy" src="${r.img916}" alt="Hotline 9:16 #${r.num}" />
+          </div>
+        </div>
+      </div>
+      <div class="fb-row">
+        <input class="fb-input" type="text" placeholder="Optional feedback / tweaks for #${String(r.num).padStart(2,"0")} (e.g. 'ship both', '4:5 good, tweak 9:16 headline')..." value="${(st.note || "").replace(/"/g, "&quot;")}" oninput="setNote('${r.slug}', this.value)" />
+      </div>
+    `;
+    container.appendChild(card);
+  }
+}
+
+document.querySelectorAll(".filter-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeFilter = btn.dataset.filter;
+    render();
+  });
+});
+
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  const yes = ROWS.filter((r) => state[r.slug]?.vote === "yes");
+  const no = ROWS.filter((r) => state[r.slug]?.vote === "no");
+  const lines = [];
+  lines.push(`100k Hotline Static Remakes v1 — YES (${yes.length}) / NO (${no.length})`);
+  lines.push("");
+  if (yes.length) {
+    lines.push("YES PICKS:");
+    yes.forEach((r) => {
+      const note = state[r.slug]?.note?.trim();
+      lines.push(`- #${String(r.num).padStart(2,"0")} ${r.slug} (${r.label})${note ? " — Notes: " + note : ""}`);
+    });
+    lines.push("");
+  }
+  if (no.length) {
+    lines.push("NO / REDO:");
+    no.forEach((r) => {
+      const note = state[r.slug]?.note?.trim();
+      lines.push(`- #${String(r.num).padStart(2,"0")} ${r.slug} (${r.label})${note ? " — Notes: " + note : ""}`);
+    });
+  }
+  const notedOnly = ROWS.filter((r) => !state[r.slug]?.vote && state[r.slug]?.note?.trim());
+  if (notedOnly.length) {
+    lines.push("");
+    lines.push("NOTES (UNVOTED):");
+    notedOnly.forEach((r) => lines.push(`- #${String(r.num).padStart(2,"0")} ${r.slug}: ${state[r.slug].note.trim()}`));
+  }
+  await navigator.clipboard.writeText(lines.join("\n"));
+  const t = document.getElementById("toast");
+  t.style.display = "block";
+  setTimeout(() => { t.style.display = "none"; }, 2200);
+});
+
+render();
+</script>
+</body>
+</html>
