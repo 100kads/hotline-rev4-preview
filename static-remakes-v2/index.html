@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230b0c10%22/><text x=%2250%22 y=%2268%22 font-size=%2254%22 text-anchor=%22middle%22 fill=%22%23facc15%22>H</text></svg>" />
+<title>100k Hotline - 48 Real-Photo Static Ad Remakes v2 (YES / NO Review)</title>
+<style>
+  :root { --bg:#0b0c10; --card:#13151c; --border:#252936; --text:#f3f4f6; --muted:#9ca3af; --gold:#facc15; --green:#22c55e; --red:#ef4444; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; line-height:1.45; }
+  header { position:sticky; top:0; z-index:40; background:rgba(11,12,16,0.95); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); padding:14px 18px; }
+  .hdr { max-width:1480px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+  h1 { margin:0; font-size:19px; font-weight:800; letter-spacing:-0.02em; }
+  h1 span { color:var(--gold); }
+  .sub { margin:3px 0 0; font-size:13px; color:var(--muted); }
+  .controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .counts { font-size:13px; background:#171a24; border:1px solid var(--border); border-radius:999px; padding:6px 12px; color:var(--muted); }
+  .counts b.y { color:var(--green); } .counts b.n { color:var(--red); } .counts b.l { color:var(--gold); }
+  .btn { border:1px solid var(--border); background:#171a24; color:var(--text); padding:8px 13px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer; }
+  .btn.active { border-color:var(--gold); color:var(--gold); }
+  .btn.copy { background:var(--gold); color:#0b0c10; border-color:var(--gold); }
+  main { max-width:1480px; margin:0 auto; padding:20px 18px 80px; display:flex; flex-direction:column; gap:22px; }
+  .row { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:16px; }
+  .row.pick-yes { border-color:rgba(34,197,94,0.65); }
+  .row.pick-no { border-color:rgba(239,68,68,0.55); opacity:0.62; }
+  .row-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; }
+  .row-title { font-size:16px; font-weight:800; }
+  .row-title span { color:var(--gold); margin-right:6px; }
+  .actions { display:flex; align-items:center; gap:8px; }
+  .yn { border:1px solid var(--border); background:#1a1d27; color:var(--text); padding:7px 16px; border-radius:8px; font-weight:800; font-size:13px; cursor:pointer; }
+  .yn.yes.on { background:var(--green); color:#052e16; border-color:var(--green); }
+  .yn.no.on { background:var(--red); color:#fff; border-color:var(--red); }
+  .grid { display:grid; grid-template-columns:0.85fr 1fr 0.72fr; gap:14px; align-items:start; }
+  @media (max-width:900px) { .grid { grid-template-columns:1fr; } }
+  .pane { background:#0d0f15; border:1px solid #1f2330; border-radius:12px; padding:10px; }
+  .pane-lbl { font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px; display:flex; justify-content:space-between; }
+  .pane-lbl b { color:var(--gold); }
+  .pane img { width:100%; height:auto; border-radius:8px; display:block; cursor:zoom-in; }
+  .note { margin-top:12px; width:100%; background:#0d0f15; border:1px solid var(--border); color:var(--text); border-radius:10px; padding:10px 12px; font-size:14px; font-family:inherit; }
+  .note:focus { outline:none; border-color:var(--gold); }
+  .lb { position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:100; display:none; align-items:center; justify-content:center; padding:20px; cursor:zoom-out; }
+  .lb.open { display:flex; }
+  .lb img { max-width:95vw; max-height:92vh; border-radius:10px; box-shadow:0 24px 80px rgba(0,0,0,0.8); }
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr">
+    <div>
+      <h1>100k Hotline <span>Real-Photo Static Remakes v2</span> (48 Ads)</h1>
+      <div class="sub">100% untouched real iCloud / Porsche camera photos &bull; 0 AI faces &bull; Click any ad to zoom</div>
+    </div>
+    <div class="controls">
+      <div class="counts">YES: <b class="y" id="cy">0</b> &middot; NO: <b class="n" id="cn">0</b> &middot; Left: <b class="l" id="cl">24</b></div>
+      <button class="btn active" data-f="all">All (24)</button>
+      <button class="btn" data-f="yes">YES</button>
+      <button class="btn" data-f="no">NO</button>
+      <button class="btn" data-f="unreviewed">Left</button>
+      <button class="btn copy" id="copyBtn">Copy My YES Picks &amp; Feedback</button>
+    </div>
+  </div>
+</header>
+<main id="list"></main>
+<div class="lb" id="lb"><img id="lbImg" src="" alt="Zoomed ad" /></div>
+<script>
+const DATA = [{"num": 1, "id": "01_IM17", "title": "100k standalone: IM17_CB2_IMG (Fresh Porsche b-roll + 7.23 ROAS proof)", "ref": "img/ref_01_IM17.jpg", "img45": "img/01_IM17_4x5.jpg", "img916": "img/01_IM17_9x16.jpg"}, {"num": 2, "id": "02_CB4_ST05", "title": "100k standalone: CB4_ST05_TOMORROW (Porsche door beach + white pills)", "ref": "img/ref_02_CB4_ST05.jpg", "img45": "img/02_CB4_ST05_4x5.jpg", "img916": "img/02_CB4_ST05_9x16.jpg"}, {"num": 3, "id": "03_IM07_TEXTONLY", "title": "100k standalone: IM07_CB1_IMG (Pure text-only X post, zero screenshot)", "ref": "img/ref_03_IM07_TEXTONLY.jpg", "img45": "img/03_IM07_TEXTONLY_4x5.jpg", "img916": "img/03_IM07_TEXTONLY_9x16.jpg"}, {"num": 4, "id": "04_IM31_ANGLE", "title": "100k standalone: IM31_CB2_IMG (Sharper angle-specific copy + Ads Manager proof)", "ref": "img/ref_04_IM31_ANGLE.jpg", "img45": "img/04_IM31_ANGLE_4x5.jpg", "img916": "img/04_IM31_ANGLE_9x16.jpg"}, {"num": 5, "id": "05_BOFU_S06", "title": "100k standalone: BOFU_S06_WED (Sunlit Porsche side + $43k proof copy)", "ref": "img/ref_05_BOFU_S06.jpg", "img45": "img/05_BOFU_S06_4x5.jpg", "img916": "img/05_BOFU_S06_9x16.jpg"}, {"num": 6, "id": "06_BOFU_S12", "title": "100k standalone: BOFU_S12_THU (Porsche dash POV + clean stacked offer)", "ref": "img/ref_06_BOFU_S12.jpg", "img45": "img/06_BOFU_S12_4x5.jpg", "img916": "img/06_BOFU_S12_9x16.jpg"}, {"num": 7, "id": "07_1week", "title": "100k standalone: 1 week - design (Real studio portrait + matte black lower)", "ref": "img/ref_07_1week.jpg", "img45": "img/07_1week_4x5.jpg", "img916": "img/07_1week_9x16.jpg"}, {"num": 8, "id": "08_IM03", "title": "100k standalone: IM03_CB2_IMG (Real Renan $43k WhatsApp + Shopify win)", "ref": "img/ref_08_IM03.jpg", "img45": "img/08_IM03_4x5.jpg", "img916": "img/08_IM03_9x16.jpg"}, {"num": 9, "id": "09_native_02", "title": "100k standalone: native_02_attention (Yellow ATTENTION banner + Porsche front)", "ref": "img/ref_09_native_02.jpg", "img45": "img/09_native_02_4x5.jpg", "img916": "img/09_native_02_9x16.jpg"}, {"num": 10, "id": "10_show_tell", "title": "100k standalone: show tell (Real laptop ad-review POV + native captions)", "ref": "img/ref_10_show_tell.jpg", "img45": "img/10_show_tell_4x5.jpg", "img916": "img/10_show_tell_9x16.jpg"}, {"num": 11, "id": "11_Cattoni_262d", "title": "Alex Cattoni 262d (Real Porsche lean + editorial Playfair serif)", "ref": "img/ref_11_Cattoni_262d.jpg", "img45": "img/11_Cattoni_262d_4x5.jpg", "img916": "img/11_Cattoni_262d_9x16.jpg"}, {"num": 12, "id": "12_Cattoni_207d", "title": "Alex Cattoni 207d (Real TV interview + tilted phone proof + Caveat sub)", "ref": "img/ref_12_Cattoni_207d.jpg", "img45": "img/12_Cattoni_207d_4x5.jpg", "img916": "img/12_Cattoni_207d_9x16.jpg"}, {"num": 13, "id": "13_Cattoni_10d", "title": "Alex Cattoni 10d (Real Porsche seated + white/dark stacked cards + yellow CTA)", "ref": "img/ref_13_Cattoni_10d.jpg", "img45": "img/13_Cattoni_10d_4x5.jpg", "img916": "img/13_Cattoni_10d_9x16.jpg"}, {"num": 14, "id": "14_Cattoni_6d", "title": "Alex Cattoni 6d (Real hands on Porsche wheel + IG Story sticker stack)", "ref": "img/ref_14_Cattoni_6d.jpg", "img45": "img/14_Cattoni_6d_4x5.jpg", "img916": "img/14_Cattoni_6d_9x16.jpg"}, {"num": 15, "id": "15_Hormozi_19d", "title": "Alex Hormozi 19d (Giant stacked uppercase + real Noah on stage)", "ref": "img/ref_15_Hormozi_19d.jpg", "img45": "img/15_Hormozi_19d_4x5.jpg", "img916": "img/15_Hormozi_19d_9x16.jpg"}, {"num": 16, "id": "16_Chappell_131d", "title": "Chase Chappell 131d (Dark electric-blue ROAS bar comparison)", "ref": "img/ref_16_Chappell_131d.jpg", "img45": "img/16_Chappell_131d_4x5.jpg", "img916": "img/16_Chappell_131d_9x16.jpg"}, {"num": 17, "id": "17_Chappell_76d", "title": "Chase Chappell 76d (Dark split Before/After $5k to $43k panel)", "ref": "img/ref_17_Chappell_76d.jpg", "img45": "img/17_Chappell_76d_4x5.jpg", "img916": "img/17_Chappell_76d_9x16.jpg"}, {"num": 18, "id": "18_DailyMentor_A", "title": "Daily Mentor A (Real podcast studio + ATTENTION yellow badge + white boxes)", "ref": "img/ref_18_DailyMentor_A.jpg", "img45": "img/18_DailyMentor_A_4x5.jpg", "img916": "img/18_DailyMentor_A_9x16.jpg"}, {"num": 19, "id": "19_DailyMentor_B", "title": "Daily Mentor B (Real Porsche driving + ATTENTION yellow badge + white boxes)", "ref": "img/ref_19_DailyMentor_B.jpg", "img45": "img/19_DailyMentor_B_4x5.jpg", "img916": "img/19_DailyMentor_B_9x16.jpg"}, {"num": 20, "id": "20_Foundr_25d", "title": "Foundr 25d (Editorial ticker border + retro-orange Founder Pass ticket)", "ref": "img/ref_20_Foundr_25d.jpg", "img45": "img/20_Foundr_25d_4x5.jpg", "img916": "img/20_Foundr_25d_9x16.jpg"}, {"num": 21, "id": "21_Foundr_23d", "title": "Foundr 23d (Authentic iOS iMessage thread)", "ref": "img/ref_21_Foundr_23d.jpg", "img45": "img/21_Foundr_23d_4x5.jpg", "img916": "img/21_Foundr_23d_9x16.jpg"}, {"num": 22, "id": "22_Iman_8d", "title": "Iman Gadzhi 8d (Real open-top Porsche + red circle highlight + minimal copy)", "ref": "img/ref_22_Iman_8d.jpg", "img45": "img/22_Iman_8d_4x5.jpg", "img916": "img/22_Iman_8d_9x16.jpg"}, {"num": 23, "id": "23_JordanW_13d", "title": "Jordan Welch 13d (Dark bento breakdown + real 8.41 ROAS Ads Manager proof)", "ref": "img/ref_23_JordanW_13d.jpg", "img45": "img/23_JordanW_13d_4x5.jpg", "img916": "img/23_JordanW_13d_9x16.jpg"}, {"num": 24, "id": "24_JordanW_5d", "title": "Jordan Welch 5d (Real rear Porsche beach + bold headline + orange CTA)", "ref": "img/ref_24_JordanW_5d.jpg", "img45": "img/24_JordanW_5d_4x5.jpg", "img916": "img/24_JordanW_5d_9x16.jpg"}];
+const KEY = "hotline_static_remakes_v2_state";
+let state = JSON.parse(localStorage.getItem(KEY) || "{}");
+let filter = "all";
+function save() { localStorage.setItem(KEY, JSON.stringify(state)); updateCounts(); }
+function updateCounts() {
+  let y = 0, n = 0;
+  for (const d of DATA) { const s = state[d.id] && state[d.id].pick; if (s === "yes") y++; else if (s === "no") n++; }
+  document.getElementById("cy").textContent = y;
+  document.getElementById("cn").textContent = n;
+  document.getElementById("cl").textContent = DATA.length - y - n;
+}
+function esc(s) { return (s || "").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;"); }
+function render() {
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+  for (const d of DATA) {
+    const st = state[d.id] || {};
+    if (filter === "yes" && st.pick !== "yes") continue;
+    if (filter === "no" && st.pick !== "no") continue;
+    if (filter === "unreviewed" && st.pick) continue;
+    const el = document.createElement("section");
+    el.className = "row" + (st.pick ? " pick-" + st.pick : "");
+    el.innerHTML =
+      "<div class=\"row-head\">" +
+        "<div class=\"row-title\"><span>#" + d.num + "</span>" + esc(d.title) + "</div>" +
+        "<div class=\"actions\">" +
+          "<button class=\"yn yes " + (st.pick === "yes" ? "on" : "") + "\">YES</button>" +
+          "<button class=\"yn no " + (st.pick === "no" ? "on" : "") + "\">NO</button>" +
+        "</div>" +
+      "</div>" +
+      "<div class=\"grid\">" +
+        "<div class=\"pane\"><div class=\"pane-lbl\"><span>Original Reference</span><span>REF</span></div><img src=\"" + d.ref + "\" loading=\"lazy\" alt=\"Ref " + d.id + "\" /></div>" +
+        "<div class=\"pane\"><div class=\"pane-lbl\"><span>New 4:5 Feed (1080x1350)</span><b>REAL PHOTO</b></div><img src=\"" + d.img45 + "\" loading=\"lazy\" alt=\"4:5 " + d.id + "\" /></div>" +
+        "<div class=\"pane\"><div class=\"pane-lbl\"><span>New 9:16 Story (1080x1920)</span><b>REAL PHOTO</b></div><img src=\"" + d.img916 + "\" loading=\"lazy\" alt=\"9:16 " + d.id + "\" /></div>" +
+      "</div>" +
+      "<input class=\"note\" type=\"text\" placeholder=\"Optional tweaks or notes for #" + d.num + " (" + d.id + ")...\" value=\"" + esc(st.note) + "\" />";
+    el.querySelector(".yn.yes").onclick = () => { state[d.id] = Object.assign({}, state[d.id], { pick: st.pick === "yes" ? null : "yes" }); save(); render(); };
+    el.querySelector(".yn.no").onclick = () => { state[d.id] = Object.assign({}, state[d.id], { pick: st.pick === "no" ? null : "no" }); save(); render(); };
+    el.querySelector(".note").oninput = (e) => { state[d.id] = Object.assign({}, state[d.id], { note: e.target.value }); save(); };
+    el.querySelectorAll("img").forEach(img => img.onclick = () => { document.getElementById("lbImg").src = img.src; document.getElementById("lb").classList.add("open"); });
+    list.appendChild(el);
+  }
+  updateCounts();
+}
+document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filter = b.dataset.f; document.querySelectorAll("[data-f]").forEach(x => x.classList.toggle("active", x === b)); render(); });
+document.getElementById("lb").onclick = () => document.getElementById("lb").classList.remove("open");
+document.getElementById("copyBtn").onclick = async () => {
+  const yes = DATA.filter(d => state[d.id] && state[d.id].pick === "yes");
+  const notes = DATA.filter(d => state[d.id] && state[d.id].note && state[d.id].pick !== "yes");
+  const lines = ["100k Hotline Static Remakes v2 - YES picks (" + yes.length + ")"];
+  yes.forEach((d, i) => { lines.push((i+1) + ". #" + d.num + " " + d.id + " (" + d.title + ")"); if (state[d.id].note) lines.push("   Notes: " + state[d.id].note); });
+  if (notes.length) { lines.push("", "Other notes:"); notes.forEach(d => lines.push("- #" + d.num + " " + d.id + " [" + (state[d.id].pick || "unreviewed") + "]: " + state[d.id].note)); }
+  await navigator.clipboard.writeText(lines.join("\n"));
+  const btn = document.getElementById("copyBtn"); btn.textContent = "Copied!"; setTimeout(() => btn.textContent = "Copy My YES Picks & Feedback", 1600);
+};
+render();
+</script>
+</body>
+</html>
